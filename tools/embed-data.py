@@ -61,6 +61,8 @@ def validate(d):
             for b, it in enumerate(items):
                 if not (isinstance(it, dict) and s(it.get("title")) and isinstance(it.get("desc"), str)):
                     err.append(f"{pw}.items[{b}]: يلزم title و desc")
+                elif it.get("track") is not None and not isinstance(it["track"], str):
+                    err.append(f"{pw}.items[{b}].track: يجب أن يكون نصاً")
         for b, sk in enumerate(p.get("skills") or []):
             if not (s(sk.get("title")) and isinstance(sk.get("desc"), str) and TOK.match(str(sk.get("c")))):
                 err.append(f"{w}.skills[{b}]: يلزم title و desc و c")
