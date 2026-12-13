@@ -44,25 +44,59 @@ def validate(d):
                 err.append(f"{w}.{c}: لون hex غير صالح")
         if x.get("page") and x["page"] not in pages:
             err.append(f"{w}: page '{x['page']}' غير موجودة في pages")
+    OPT = ("org", "h1", "h1em", "h1post", "lead", "note", "label",
+           "chanTitle", "chanSub", "skillsTitle", "skillsSub")
+
+    def opt(x):
+        return x is None or isinstance(x, str)
+
+    def check_app(i, w):
+        if not (isinstance(i, dict) and s(i.get("name")) and opt(i.get("size")) and opt(i.get("note"))):
+            err.append(f"{w}: يلزم name (و size/note نصوص)")
+            return
+        for b, v in enumerate(i.get("variants") or []):
+            if not (isinstance(v, dict) and s(v.get("label")) and opt(v.get("size")) and opt(v.get("note"))):
+                err.append(f"{w}.variants[{b}]: يلزم label")
+        lk = i.get("link")
+        if lk is not None and not (isinstance(lk, dict) and s(lk.get("url")) and re.match(r"^https?://", lk["url"], re.I) and opt(lk.get("label"))):
+            err.append(f"{w}.link: يلزم url يبدأ بـ http(s)")
+
     for k, p in pages.items():
         w = f"pages.{k}"
-        phases = p.get("phases") if isinstance(p, dict) else None
-        if not isinstance(phases, list) or not phases:
-            err.append(f"{w}.phases: مطلوبة")
+        if not isinstance(p, dict):
+            err.append(f"{w}: يجب أن تكون كائناً")
             continue
-        for a, ph in enumerate(phases):
-            pw = f"{w}.phases[{a}]"
-            if not (s(ph.get("t")) and TOK.match(str(ph.get("k"))) and TOK.match(str(ph.get("c")))):
-                err.append(f"{pw}: يلزم t و k (p1..p3) و c (c1..c3)")
-            items = ph.get("items")
-            if not isinstance(items, list) or not items:
-                err.append(f"{pw}.items: مطلوبة")
-                continue
-            for b, it in enumerate(items):
-                if not (isinstance(it, dict) and s(it.get("title")) and isinstance(it.get("desc"), str)):
-                    err.append(f"{pw}.items[{b}]: يلزم title و desc")
-                elif it.get("track") is not None and not isinstance(it["track"], str):
-                    err.append(f"{pw}.items[{b}].track: يجب أن يكون نصاً")
+        for f in OPT:
+            if not opt(p.get(f)):
+                err.append(f"{w}.{f}: يجب أن يكون نصاً")
+        phases, groups = p.get("phases"), p.get("groups")
+        if isinstance(phases, list) and phases:
+            for a, ph in enumerate(phases):
+                pw = f"{w}.phases[{a}]"
+                if not (s(ph.get("t")) and TOK.match(str(ph.get("k"))) and TOK.match(str(ph.get("c")))):
+                    err.append(f"{pw}: يلزم t و k (p1..p3) و c (c1..c3)")
+                items = ph.get("items")
+                if not isinstance(items, list) or not items:
+                    err.append(f"{pw}.items: مطلوبة")
+                    continue
+                for b, it in enumerate(items):
+                    if not (isinstance(it, dict) and s(it.get("title")) and isinstance(it.get("desc"), str)):
+                        err.append(f"{pw}.items[{b}]: يلزم title و desc")
+                    elif not opt(it.get("track")):
+                        err.append(f"{pw}.items[{b}].track: يجب أن يكون نصاً")
+        elif isinstance(groups, list) and groups:
+            for a, g in enumerate(groups):
+                gw = f"{w}.groups[{a}]"
+                if not (s(g.get("t")) and TOK.match(str(g.get("k"))) and TOK.match(str(g.get("c")))):
+                    err.append(f"{gw}: يلزم t و k (p1..p3) و c (c1..c3)")
+                items = g.get("items")
+                if not isinstance(items, list) or not items:
+                    err.append(f"{gw}.items: مطلوبة")
+                    continue
+                for b, it in enumerate(items):
+                    check_app(it, f"{gw}.items[{b}]")
+        else:
+            err.append(f"{w}: يلزم phases (كورسات) أو groups (تطبيقات)")
         for b, sk in enumerate(p.get("skills") or []):
             if not (s(sk.get("title")) and isinstance(sk.get("desc"), str) and TOK.match(str(sk.get("c")))):
                 err.append(f"{w}.skills[{b}]: يلزم title و desc و c")
