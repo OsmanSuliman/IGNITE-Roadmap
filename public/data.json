@@ -1,13 +1,14 @@
 {
   "schema": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "departments": [
     {
       "id": "comm",
       "name": "قسم الاتصالات",
       "en": "Communications",
       "a": "#5b1580",
-      "b": "#a23bd6"
+      "b": "#a23bd6",
+      "page": "comm"
     },
     {
       "id": "control",
@@ -127,10 +128,6 @@
           "handle": "elhabid.ahmedsobhy"
         },
         {
-          "name": "قناة تقنيات الهيتي",
-          "handle": "a_r_94"
-        },
-        {
           "name": "قناة وليد عيسى",
           "handle": "walidissa"
         },
@@ -138,7 +135,15 @@
           "name": "قناة RealPars",
           "handle": "realpars"
         }
-      ]
+      ],
+      "org": "قسم هندسة التحكم",
+      "h1": "خريطة طريق",
+      "h1em": "الأتمتة الصناعية",
+      "h1post": "والتحكم",
+      "skillsTitle": "المهارات الإضافية والداعمة",
+      "skillsSub": "مسار موازي، تاخد منه حسب احتياجك.",
+      "chanTitle": "قنوات ومصادر لمتابعة التعلم",
+      "chanSub": "قنوات التحكم والأتمتة على يوتيوب."
     },
     "chem": {
       "lead": "خمسة كورسات مرتّبة من بناء الأساس لحدّ معالجة الغاز الطبيعي، ومعاها قنوات تكمّل بيها.",
@@ -198,7 +203,12 @@
           "name": "قناة Hamed Farag",
           "handle": "hamedfarag2122"
         }
-      ]
+      ],
+      "org": "قسم هندسة الكيميائية",
+      "h1": "خريطة كورسات",
+      "h1em": "الهندسة الكيميائية",
+      "chanTitle": "المصادر والقنوات المرجعية لمتابعة التعلم",
+      "chanSub": "قنوات يوتيوب نرشحها ليك لمتابعة الكورسات."
     },
     "computer": {
       "lead": "تسعة كورسات مرتّبة من دعم الأجهزة والأنظمة لحدّ البرمجة وتطوير الويب، ومعاها قنوات تكمّل بيها.",
@@ -279,6 +289,235 @@
         {
           "name": "قناة Ahmed Nazmy",
           "handle": "ahmednazmyofficial"
+        }
+      ],
+      "org": "قسم هندسة الحاسوب",
+      "h1": "خريطة كورسات",
+      "h1em": "هندسة الحاسوب",
+      "chanTitle": "المصادر والقنوات المرجعية لمتابعة التعلم",
+      "chanSub": "قنوات يوتيوب نرشحها ليك لمتابعة الكورسات."
+    },
+    "comm": {
+      "org": "قسم هندسة الاتصالات",
+      "h1": "خريطة كورسات",
+      "h1em": "هندسة الاتصالات",
+      "lead": "ثمانية كورسات مرتّبة من أساسيات الاتصالات والإلكترونيات لحدّ الشبكات والأمن، ومعاها قنوات تكمّل بيها.",
+      "chanTitle": "قنوات ومصادر لمتابعة التعلم",
+      "phases": [
+        {
+          "t": "المرحلة الأولى: أساسيات الاتصالات والإلكترونيات",
+          "k": "p1",
+          "c": "c1",
+          "items": [
+            {
+              "title": "Communication Fundamentals",
+              "desc": "أساسيات الاتصالات: مبادئ الإرسال والاستقبال والتعديل والضوضاء وعرض النطاق.",
+              "track": "Communications"
+            },
+            {
+              "title": "Signals and Systems",
+              "desc": "الإشارات والأنظمة: الإشارات المستمرة والمتقطعة وتحويلات فورييه ولابلاس والأنظمة الخطية.",
+              "track": "Core Theory"
+            },
+            {
+              "title": "Electronic Devices",
+              "desc": "الأجهزة الإلكترونية: الدايودات والترانزستورات والمضخّمات والدوائر الأساسية.",
+              "track": "Electronics"
+            }
+          ]
+        },
+        {
+          "t": "المرحلة الثانية: البرمجة والتطبيق العملي",
+          "k": "p2",
+          "c": "c2",
+          "items": [
+            {
+              "title": "Programming Languages (Python, C, C++)",
+              "desc": "ثلاث لغات برمجة: Python للأتمتة والسكربتات، وC وC++ لأساسيات البرمجة والتعامل مع الأجهزة.",
+              "track": "Programming"
+            },
+            {
+              "title": "Arduino",
+              "desc": "تطبيق عملي على المتحكمات الدقيقة: قراءة الحساسات والتحكم في المخرجات وبناء مشاريع إلكترونية صغيرة.",
+              "track": "Embedded Systems"
+            }
+          ]
+        },
+        {
+          "t": "المرحلة الثالثة: الأنظمة والشبكات والأمن",
+          "k": "p3",
+          "c": "c3",
+          "items": [
+            {
+              "title": "MCSA Core",
+              "desc": "إدارة الأنظمة: تثبيت وإدارة خوادم Windows Server والمستخدمين والصلاحيات وخدمات الشبكة الأساسية.",
+              "track": "Systems Administration"
+            },
+            {
+              "title": "CCNA & ENCOR",
+              "desc": "الشبكات: العنونة وTCP/IP والتوجيه والتبديل في CCNA، ثم شبكات المؤسسات والتوجيه المتقدم في ENCOR.",
+              "track": "Networking"
+            },
+            {
+              "title": "Network Security",
+              "desc": "أمن الشبكات: حماية الشبكات والجدران النارية والتشفير وشبكات VPN وأساسيات رصد التهديدات.",
+              "track": "Cybersecurity"
+            }
+          ]
+        }
+      ],
+      "channels": [
+        {
+          "name": "قناة محمد ماهر",
+          "handle": "mohamedmaher22"
+        },
+        {
+          "name": "قناة Ahmed Nazmy",
+          "handle": "ahmednazmyofficial"
+        },
+        {
+          "name": "قناة Neso Academy",
+          "handle": "nesoacademy"
+        }
+      ]
+    },
+    "apps": {
+      "label": "التطبيقات",
+      "org": "جميع الأقسام",
+      "h1": "التطبيقات",
+      "h1em": "المتوفرة لجميع الأقسام",
+      "lead": "كل البرامج اللي بنوفرها لطلاب الأقسام الأربعة، مع حجم كل برنامج وملاحظات التثبيت.",
+      "note": "عدم ذكر الحجم معناه أن أقصاه 1.8GB.",
+      "groups": [
+        {
+          "t": "التطبيقات الأساسية",
+          "k": "p1",
+          "c": "c1",
+          "items": [
+            {
+              "name": "MATLAB",
+              "variants": [
+                {
+                  "label": "MATLAB 22",
+                  "size": "20GB"
+                },
+                {
+                  "label": "MATLAB 17",
+                  "size": "10GB",
+                  "note": "ممكن يشتغل على الأجهزة الضعيفة"
+                }
+              ],
+              "note": "المساحة المطلوبة على الجهاز تختلف حسب المكتبات اللي بتثبتها؛ مع كل المكتبات تقريباً: 25GB في MATLAB 22 و15GB في MATLAB 17."
+            },
+            {
+              "name": "Proteus",
+              "variants": [
+                {
+                  "label": "Proteus",
+                  "note": "لـ Windows 10 و11"
+                },
+                {
+                  "label": "Proteus Old Version",
+                  "note": "لـ Windows 7"
+                }
+              ]
+            },
+            {
+              "name": "Arduino"
+            },
+            {
+              "name": "Multisim",
+              "variants": [
+                {
+                  "label": "CADe V3 Classic Simulation"
+                },
+                {
+                  "label": "ekts Classic Simulation"
+                }
+              ],
+              "note": "مرفقة مع كورس Classic Control."
+            },
+            {
+              "name": "VSCode"
+            },
+            {
+              "name": "PyCharm Community",
+              "variants": [
+                {
+                  "label": "pycharm-community-2022.2.3"
+                },
+                {
+                  "label": "python-3.13.0-amd64"
+                }
+              ]
+            },
+            {
+              "name": "CHEMCAD V7"
+            },
+            {
+              "name": "mikroC PRO for PIC"
+            },
+            {
+              "name": "PLC Programs",
+              "variants": [
+                {
+                  "label": "LG"
+                },
+                {
+                  "label": "Siemens"
+                }
+              ]
+            },
+            {
+              "name": "Cisco Packet Tracer",
+              "note": "ملاحظة بسيطة: لازم تدخل على موقعهم من اللاب وتعمل حساب عشان يشتغل معاك.",
+              "link": {
+                "url": "https://www.netacad.com/courses/getting-started-cisco-packet-tracer?courseLang=ar-SA&version=1.0",
+                "label": "Cisco Networking Academy"
+              }
+            },
+            {
+              "name": "VMware Workstation",
+              "note": "بتتيح لك تشغيل نظام Kali Linux نسخة VMware.",
+              "variants": [
+                {
+                  "label": "kali-linux-2024.4-vmware",
+                  "size": "3.25GB",
+                  "note": "بعد التثبيت: من 15 إلى 20GB"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "تطبيقات إضافية",
+          "k": "p2",
+          "c": "c2",
+          "items": [
+            {
+              "name": "Office 2021 [MultiLanguage]",
+              "size": "4.36GB"
+            },
+            {
+              "name": "Adobe Acrobat Pro DC 2026"
+            },
+            {
+              "name": "Adobe Photoshop 2025",
+              "size": "3.40GB"
+            },
+            {
+              "name": "Adobe After Effects 2027",
+              "size": "5GB"
+            },
+            {
+              "name": "Adobe Premiere Pro 2027",
+              "size": "19GB"
+            },
+            {
+              "name": "Adobe Illustrator 2027",
+              "size": "3.3GB"
+            }
+          ]
         }
       ]
     }
